@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #f4f6f9;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      background: black;
+      color: white;
+      cursor: pointer;
+    }
+
+    .producto {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .acciones button {
+      margin-left: 5px;
+      background: #444;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Panel Admin</h2>
+  <button onclick="logout()">Cerrar sesión</button>
+</header>
+
+<div id="login" class="card" style="max-width:300px; margin:50px auto;">
+  <h3>Login</h3>
+  <input type="email" id="email" placeholder="Correo">
+  <input type="password" id="password" placeholder="Contraseña">
+  <button onclick="login()">Entrar</button>
+</div>
+
+<div id="panel" style="display:none;">
+
+  <div class="container">
+
+    <!-- FORM -->
+    <div class="card">
+      <h3>Agregar / Editar</h3>
+
+      <form id="formProducto">
+        <input type="hidden" id="idProducto">
+
+        <input type="text" id="nombre" placeholder="Nombre" required>
+        <input type="text" id="descripcion" placeholder="Descripción" required>
+        <input type="file" id="img">
+        <input type="text" id="origen" placeholder="Origen" required>
+        <input type="text" id="tipo" placeholder="Tipo" required>
+
+        <!-- 🔥 CATEGORIA -->
+        <input type="text" id="categoria" placeholder="Categoría (ej: sillas)" required>
+
+        <button type="submit">Guardar</button>
+      </form>
+    </div>
+
+    <!-- LISTA -->
+    <div class="card">
+      <h3>Productos</h3>
+      <div id="listaProductos"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>
